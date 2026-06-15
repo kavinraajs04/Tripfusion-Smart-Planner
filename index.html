@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Fusion - Smart Travel Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="background">
+            <div class="stars" id="stars"></div>
+            <svg class="world-map" id="mapSvg">
+                <defs>
+                    <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00ccff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#00ff88;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="world-dots" id="worldDots"></div>
+            <div id="plane" class="plane">✈️</div>
+        </div>
+
+        <div class="container">
+            <div class="login-box">
+                <h1>✈️ Trip Fusion</h1>
+                <p>Welcome Back!</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                        <div id="emailError" class="error-text">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <div id="passwordError" class="error-text">Password must be at least 6 characters</div>
+                    </div>
+                    <button type="submit" class="login-btn">Login to Your Account</button>
+                    <div id="successMessage" class="success-text">Login successful!</div>
+                </form>
+                <div class="forgot-pass">
+                    <a href="#" id="forgotPassword">Forgot password?</a>
+                </div>
+                <div class="signup">
+                    Don't have an account? <a href="#" id="signUp">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website Content -->
+    <div class="main-website" id="mainContent">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="#" class="logo">Trip Fusion</a>
+                </div>
+                <div class="menu-btn" id="menuBtn">
+                    <i class="ri-menu-line"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">HOME</a></li>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#tour">TOUR</a></li>
+                    <li><a href="#package">PACKAGE</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                    <li><a href="#" id="bookTripNav">BOOK TRIP</a></li>
+                    <li><a href="#" id="logoutBtn">LOGOUT</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <button class="btn" id="bookTripBtn">BOOK TRIP</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header Section -->
+        <header class="hero" id="home">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <p class="hero-subtitle">ELEVATE YOUR TRAVEL JOURNEY</p>
+                    <h1 class="hero-title">Experience The Magic Of Flight!</h1>
+                    <div class="hero-buttons">
+                        <button class="btn" id="heroBookBtn">Book A Trip Now</button>
+                        <a href="https://youtu.be/BFS9n4B_2xA?si=8anDXUDBGf2xJ73I" class="play-btn">
+                            <i class="ri-play-circle-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="./flight2.jpg" alt="Airplane flying" />
+                </div>
+            </div>
+        </header>
+
+        <!-- Destinations Section -->
+        <section class="destinations" id="about">
+            <div class="container">
+                <h2 class="section-title">Popular Destination</h2>
+                <p class="section-desc">
+                    Discover the Most Loved Destinations Around the Globe
+                </p>
+                <div class="destinations-grid">
+                    <div class="destination-card" data-place="dubai">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400" alt="Dubai" />
+                        <div class="destination-info">
+                            <div>
+                                <h4>Modern Marvel</h4>
+                                <p>Dubai, UAE</p>
+                            </div>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                4.7
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card" data-place="paris">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400" alt="Paris" />
+                        <div class="destination-info">
+                            <div>
+                                <h4>The City of Lights</h4>
+                                <p>Paris, France</p>
+                            </div>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                4.5
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card" data-place="bali">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400" alt="Bali" />
+                        <div class="destination-info">
+                            <div>
+                                <h4>Island of the Gods</h4>
+                                <p>Bali, Indonesia</p>
+                            </div>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                4.8
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card" data-place="tokyo">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400" alt="Tokyo" />
+                        <div class="destination-info">
+                            <div>
+                                <h4>Tech & Tradition</h4>
+                                <p>Tokyo, Japan</p>
+                            </div>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                4.9
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card" data-place="thailand">
+                        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400" alt="Thailand" />
+                        <div class="destination-info">
+                            <div>
+                                <h4>Land of Smiles</h4>
+                                <p>Bangkok, Thailand</p>
+                            </div>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                4.6
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-card" data-place="singapore">
+                        <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=400" alt="Singapore" />
+                        <div class="destination-info">
+                            <div>
+                                <h4>Lion City</h4>
+                                <p>Singapore</p>
+                            </div>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                4.8
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="tour">
+            <div class="container">
+                <h2 class="section-title">Journey To The Sky Made Simple!</h2>
+                <p class="section-desc">
+                    Effortless Planning for Your Next Adventure
+                </p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-bookmark-3-line"></i>
+                        </div>
+                        <h4>Easy Reservations</h4>
+                        <p>
+                            From flights and accommodations to activities and transfers,
+                            everything you need is available at your fingertips.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-landscape-fill"></i>
+                        </div>
+                        <h4>Tailored Itineraries</h4>
+                        <p>
+                            Enjoy personalized travel plans designed to match your preferences
+                            and interests for a unique journey.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="ri-map-2-line"></i>
+                        </div>
+                        <h4>Expert Local Insights</h4>
+                        <p>
+                            We provide curated recommendations for dining, sightseeing, and
+                            hidden gems to experience destinations like a local.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <!-- Booking Section -->
+<section class="booking" id="booking">
+    <div class="container">
+        <h2 class="section-title">Book Your Dream Trip</h2>
+        <p class="section-desc">
+            Choose your destination and let us handle the rest
+        </p>
+        <div class="booking-content">
+            <div class="booking-form">
+                <h3>Travel Details</h3>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination" required>
+                            <option value="">Choose a destination</option>
+                            <option value="dubai">Dubai, UAE</option>
+                            <option value="paris">Paris, France</option>
+                            <option value="bali">Bali, Indonesia</option>
+                            <option value="tokyo">Tokyo, Japan</option>
+                            <option value="thailand">Bangkok, Thailand</option>
+                            <option value="singapore">Singapore</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="travelers">Number of Travelers</label>
+                            <input type="number" id="travelers" min="1" max="10" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="package">Package Type</label>
+                            <select id="package" required>
+                                <option value="">Select package</option>
+                                <option value="basic">Basic ($999)</option>
+                                <option value="standard">Standard ($1499)</option>
+                                <option value="premium">Premium ($1999)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateFrom">Departure Date</label>
+                            <input type="date" id="dateFrom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateTo">Return Date</label>
+                            <input type="date" id="dateTo" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number</label>
+                            <input type="tel" id="contactPhone" placeholder="+91 9876543210" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests (Optional)</label>
+                        <textarea id="specialRequests" placeholder="Any special requirements or preferences..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn booking-submit">Confirm Booking</button>
+                </form>
+            </div>
+            <div class="booking-map">
+                <h3>Destination Map</h3>
+                <div id="map"></div>
+                <div class="map-info">
+                    <p>Select a destination to view it on the map</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <!-- About Section -->
+        <section class="about" id="package">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600" alt="Travel" />
+                    </div>
+                    <div class="about-text">
+                        <h3>UNLEASH WANDERLUST WITH TRIP FUSION</h3>
+                        <p>
+                            Embark on a journey like no other with Trip Fusion, where your travel
+                            dreams come to life. Our mission is to inspire and facilitate your
+                            adventures, whether you seek bustling cityscapes or serene beaches.
+                        </p>
+                        <p>
+                            With Trip Fusion as your travel companion, exploring the world has
+                            never been easier. Our insider tips give you the tools to navigate
+                            new places with confidence and excitement.
+                        </p>
+                        <button class="btn" id="aboutBookBtn">
+                            Book A Flight Now
+                            <i class="ri-arrow-right-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>10+</h4>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>12K</h4>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>4.8</h4>
+                        <p>Overall Ratings</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <a href="#" class="logo">Trip Fusion</a>
+                        </div>
+                        <p>
+                            Explore the world with ease and excitement through our comprehensive
+                            travel platform. Your journey begins here.
+                        </p>
+                        <div class="social-links">
+                            <a href="#"><i class="ri-facebook-fill"></i></a>
+                            <a href="#"><i class="ri-instagram-line"></i></a>
+                            <a href="#"><i class="ri-youtube-line"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">Destinations</a></li>
+                            <li><a href="#booking">Book Trip</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Contact Us</h4>
+                        <ul>
+                            <li><i class="ri-phone-fill"></i> +91 9876543210</li>
+                            <li><i class="ri-mail-line"></i> info@tripfusion.com</li>
+                            <li><i class="ri-map-pin-2-fill"></i> Bangalore, India</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Subscribe</h4>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="Enter your email" required>
+                            <button class="btn">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Trip Fusion. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <button class="chatbot-button" id="chatbotButton">
+            <i class="ri-robot-line"></i>
+        </button>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3><i class="ri-robot-line"></i> Travel Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chat-message bot">
+                    Hello! I'm your AI travel assistant. How can I help you today?
+                    <div class="quick-options">
+                        <button class="quick-option" data-action="top-rated">Show top-rated destinations</button>
+                        <button class="quick-option" data-action="budget">Budget-friendly options</button>
+                        <button class="quick-option" data-action="adventure">Adventure destinations</button>
+                        <button class="quick-option" data-action="family">Family-friendly places</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button class="chatbot-send" id="chatbotSend">
+                    <i class="ri-send-plane-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destination Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <button class="popup-close" id="popupClose">
+                <i class="ri-close-line"></i>
+            </button>
+            <div class="popup-header">
+                <h3 id="popupTitle">Travel Packages</h3>
+            </div>
+            <div class="popup-body">
+                <div id="popupDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="confirmation-content">
+            <div class="confirmation-header">
+                <i class="ri-checkbox-circle-fill"></i>
+                <h2>Booking Confirmed!</h2>
+                <p>Your trip has been successfully booked</p>
+            </div>
+            
+            <div class="confirmation-details" id="confirmationDetails">
+                <!-- Booking details will be inserted here -->
+            </div>
+            
+            <div class="confirmation-actions">
+                <button class="btn" id="downloadTicket">
+                    <i class="ri-download-line"></i> Download Confirmation
+                </button>
+                <button class="btn" id="closeConfirmation">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
